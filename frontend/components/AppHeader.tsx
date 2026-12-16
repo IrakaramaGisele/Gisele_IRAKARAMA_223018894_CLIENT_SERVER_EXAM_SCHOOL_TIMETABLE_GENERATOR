@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { apiFetch } from "@/lib/api";
@@ -20,7 +20,7 @@ const teacherLinks = [
   { href: "/grid", label: "Weekly Grid" },
 ];
 
-export default function AppHeader() {
+function AppHeaderContent() {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -124,7 +124,6 @@ export default function AppHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-4">
-
         <a
           href={homeLink}
           className="flex items-center gap-3 text-2xl font-extrabold tracking-tight text-slate-900"
@@ -132,7 +131,6 @@ export default function AppHeader() {
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-base text-white">
             ST
           </span>
-
           School Timetable
         </a>
 
@@ -168,5 +166,13 @@ export default function AppHeader() {
         </p>
       )}
     </header>
+  );
+}
+
+export default function AppHeader() {
+  return (
+    <Suspense fallback={null}>
+      <AppHeaderContent />
+    </Suspense>
   );
 }

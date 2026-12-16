@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { apiFetch } from "@/lib/api";
@@ -15,7 +15,7 @@ type Subject = {
 
 const DAYS = ["", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
-export default function SlotDetailPage() {
+function SlotDetailContent() {
   const router = useRouter();
   const params = useParams<{ id: string }>();
   const id = params.id;
@@ -341,5 +341,19 @@ export default function SlotDetailPage() {
         </>
       )}
     </main>
+  );
+}
+
+export default function SlotDetailPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="max-w-3xl w-full mx-auto px-6 py-8">
+          <div className="h-72 rounded-3xl bg-slate-200 animate-pulse" />
+        </main>
+      }
+    >
+      <SlotDetailContent />
+    </Suspense>
   );
 }
